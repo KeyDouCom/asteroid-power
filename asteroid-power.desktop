@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Categories=Applications;
+Exec=asteroid-power
+Icon=ios-battery-charging
+X-Asteroid-Center-Color=#153247
+X-Asteroid-Outer-Color=#050911
+Name=Power

@@ -1,0 +1,6 @@
+[Unit]
+Description=Asteroid Power Monitor 30m Battery Sampler
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/asteroid-power --sample

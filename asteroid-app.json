@@ -1,0 +1,53 @@
+{
+  "id": "asteroid-power",
+  "type": "app",
+  "category": "tools",
+  "name": "Power Monitor",
+  "author": "KeyDouCom",
+  "license": "GPL-3.0",
+  "source_url": "https://github.com/KeyDouCom/asteroid-power",
+  "version": "v1.0.0",
+  "size_kb": 38,
+  "requires_bridge": false,
+  "icon": "https://raw.githubusercontent.com/KeyDouCom/asteroid-power/main/screenshots/icon.png",
+  "description": "Battery intelligence and live power monitor for AsteroidOS smartwatches. Tracks remaining battery time, hourly drain rate, interactive 24-hour battery curve, 7-day average drain, live CPU & RAM hogs, and configurable Smart Alerts (Low Battery, High Drain Spike, and 2 Hours Left) via a lightweight 30-minute background sampler. Inspired by Muninn by pebble-dev.",
+  "changelog": "Initial release v1.0.0 — Power Intelligence dashboard, interactive 24h curve, Long-Term & Live CPU/RAM monitor, Smart Alerts, and automatic sysfs battery design capacity detection.",
+  "screenshots": [
+    "https://raw.githubusercontent.com/KeyDouCom/asteroid-power/main/screenshots/main.png",
+    "https://raw.githubusercontent.com/KeyDouCom/asteroid-power/main/screenshots/battery-curve.png",
+    "https://raw.githubusercontent.com/KeyDouCom/asteroid-power/main/screenshots/long-term-live.png",
+    "https://raw.githubusercontent.com/KeyDouCom/asteroid-power/main/screenshots/smart-alerts.png"
+  ],
+  "arch": {
+    "armv7l": {
+      "url": "https://github.com/KeyDouCom/asteroid-power/releases/download/v1.0.0/asteroid-power-armv7.tar.gz",
+      "sha256": "799674c29b6efcdb32b235d0538942f63f84d2fa41ba12976f732a38763d4d38"
+    }
+  },
+  "install": {
+    "check_path": "/usr/bin/asteroid-power",
+    "systemd_user_service": "asteroid-power-logger.timer",
+    "files": [
+      {
+        "src": "asteroid-power",
+        "dest": "/usr/bin/asteroid-power",
+        "chmod": "755"
+      },
+      {
+        "src": "asteroid-power.desktop",
+        "dest": "/usr/share/applications/asteroid-power.desktop",
+        "chmod": "644"
+      },
+      {
+        "src": "asteroid-power-logger.service",
+        "dest": "/home/ceres/.config/systemd/user/asteroid-power-logger.service",
+        "chmod": "644"
+      },
+      {
+        "src": "asteroid-power-logger.timer",
+        "dest": "/home/ceres/.config/systemd/user/asteroid-power-logger.timer",
+        "chmod": "644"
+      }
+    ]
+  }
+}
